@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Controle de Itens</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Cores personalizadas usadas nas classes (bg-canvas, text-brand, etc.)
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#EEF1F3',
+            surface: '#FFFFFF',
+            ink: '#14212B',
+            muted: '#5B6873',
+            line: '#D6DCE0',
+            brand: { DEFAULT: '#0F766E', dark: '#0B5D57', soft: '#E3F1EF' },
+            alert: { DEFAULT: '#B45390', soft: '#FDF3E3' },
+          },
+        },
+      },
+    };
+  </script>
+</head>
+
+<body class="min-h-screen bg-canvas font-sans text-ink antialiased">
+  <main class="mx-auto flex w-full max-w-2xl flex-col gap-6 px-4 py-10 md:py-16">
+
+    <header class="flex flex-col gap-2">
+      <h1 class="text-3xl font-bold tracking-tight md:text-4xl">Controle de Itens</h1>
+      <p class="text-muted">Adicione, edite e remova itens da sua lista.</p>
+    </header>
+
+    <!-- Formulário: adicionar / editar -->
+    <section class="flex flex-col gap-4 rounded-xl border border-line bg-surface p-5 shadow-sm md:p-6">
+      <form id="form-item" class="flex flex-col gap-3 sm:flex-row" autocomplete="off">
+        <input
+          type="text"
+          id="input-item"
+          placeholder="Digite o nome do item..."
+          maxlength="100"
+          class="h-11 flex-1 rounded-lg border border-line px-4 text-base focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/15"
+        />
+        <div class="flex gap-2">
+          <button type="submit" id="btn-salvar"
+            class="h-11 flex-1 rounded-lg bg-brand px-5 text-sm font-semibold text-surface hover:bg-brand-dark sm:flex-none">
+            Adicionar
+          </button>
+          <button type="button" id="btn-cancelar"
+            class="hidden h-11 flex-1 rounded-lg border border-line px-5 text-sm font-semibold text-muted hover:border-ink hover:text-ink sm:flex-none">
+            Cancelar
+          </button>
+        </div>
+      </form>
+
+      <!-- Remover primeiro / último -->
+      <div class="grid grid-cols-2 gap-2 border-t border-line pt-4">
+        <button type="button" id="btn-remover-primeiro"
+          class="h-10 rounded-lg border border-line text-sm font-medium text-muted hover:border-alert hover:bg-alert-soft hover:text-alert">
+          Remover Primeiro
+        </button>
+        <button type="button" id="btn-remover-ultimo"
+          class="h-10 rounded-lg border border-line text-sm font-medium text-muted hover:border-alert hover:bg-alert-soft hover:text-alert">
+          Remover Último
+        </button>
+      </div>
+
+      <!-- Mensagens (o script.js escolhe a cor e mostra/esconde) -->
+      <div id="mensagem-status" role="status" aria-live="polite" class="hidden"></div>
+    </section>
+
+    <!-- Lista de itens (o script.js desenha os <li>) -->
+    <section class="overflow-hidden rounded-xl border border-line bg-surface shadow-sm">
+      <div class="flex items-center justify-between border-b border-line px-5 py-4 md:px-6">
+        <h2 class="text-base font-semibold">Itens cadastrados</h2>
+        <span class="flex items-center gap-2 text-sm text-muted">
+          Total
+          <span id="contador-itens" class="min-w-8 rounded-md bg-ink px-2 py-0.5 text-center font-mono text-sm font-semibold text-surface">0</span>
+        </span>
+      </div>
+
+      <p id="aviso-vazio" class="px-4 py-10 text-center text-sm text-muted">Nenhum item cadastrado ainda.</p>
+      <ul id="lista-itens" class="divide-y divide-line"></ul>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
